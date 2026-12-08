@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolce Brunch & Coffee · version vintage</title>
+<meta name="description" content="Dolce Brunch & Coffee à Dunkerque : brunch fait maison, matcha, pancakes, msemen et café de torréfacteur local. 20 rue du Chemin de Fer, 59140 Dunkerque.">
+<meta property="og:title" content="Dolce · Brunch & Coffee à Dunkerque">
+<meta property="og:description" content="Brunch fait maison, matcha, pancakes et escale au Maghreb. Une touche de douceur.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23f3eadd'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' text-anchor='middle' fill='%233a2618'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eadd;--paper2:#ebdfcd;--ink:#3a2618;--soft:#6e5644;--coffee:#8a5a3c;--matcha:#a9c98c;--matcha2:#5f7d43;--rose:#efb7b5;--rose2:#c9706b;--script:"Kaushan Script",cursive;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:clip}
+body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font:400 clamp(38px,5vw,62px)/1.1 var(--script)}
+a{color:inherit}img{display:block;max-width:100%}
+.band{position:relative;padding:clamp(64px,9vw,120px) max(6vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font:500 13px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--rose2);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;border:0;font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.pink{background:var(--rose);color:var(--ink);box-shadow:0 10px 30px -14px rgba(201,112,107,.9)}
+.green{background:var(--matcha);color:var(--ink);box-shadow:0 10px 30px -14px rgba(95,125,67,.9)}
+.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.o3d{position:relative;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true" style="position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:15;pointer-events:none"></canvas>
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(5vw,16px);transition:background .35s,box-shadow .35s;color:#fff}
+nav.solid{background:rgba(243,234,221,.97);color:var(--ink);box-shadow:0 1px 0 rgba(58,38,24,.12)}
+.logo{text-decoration:none;text-align:center;line-height:1}
+.logo b{display:block;font:600 30px/1 var(--serif);letter-spacing:.06em}
+.logo span{display:block;font:500 9px/1 var(--sans);letter-spacing:.32em;margin-top:4px}
+.links{display:flex;align-items:center;gap:24px;font-size:15px}
+.links a{text-decoration:none}
+.links .btn{min-height:42px;padding:0 20px}
+@media(max-width:820px){.links a:not(.btn){display:none}}
+</style>
+<nav id="nav">
+  <a class="logo" href="#top"><b>DOLCE</b><span>BRUNCH &amp; COFFEE</span></a>
+  <div class="links"><a href="#carte">La carte</a><a href="#formules">Formules</a><a href="#infos">Horaires</a><a class="btn pink" href="#reserver">Réserver</a></div>
+</nav>
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;border-radius:0 0 50% 50%/0 0 9% 9%}
+.hero .bg{position:absolute;inset:-6% 0 0;background:url(img/hero.jpg) center/cover;filter:sepia(.18) saturate(.95) brightness(.72);transform:scale(var(--hz,1.08));will-change:transform}
+.hero .in{position:relative;padding:120px 18px 90px;max-width:900px}
+.hero .kick{color:#fff;opacity:.9}
+.hero h1{font:400 clamp(56px,10vw,128px)/1 var(--script);text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.hero h1 span{display:inline-block;clip-path:inset(0 100% 0 0);animation:ink 1.6s .3s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes ink{to{clip-path:inset(0 0 0 0)}}
+.hero p{max-width:34ch;margin:18px auto 30px;font-size:clamp(17px,1.5vw,20px);opacity:.95}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .line{color:#fff}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:14px;background:rgba(0,0,0,.28);padding:8px 16px;border-radius:999px}
+.open i{width:9px;height:9px;border-radius:50%;background:#9bd27a;box-shadow:0 0 0 4px rgba(155,210,122,.25)}
+.open.closed i{background:#e9a09a;box-shadow:0 0 0 4px rgba(233,160,154,.25)}
+.stamp{position:absolute;width:130px;height:130px;animation:spin 22s linear infinite}
+.stamp text{font:500 11.5px var(--sans);letter-spacing:.22em;fill:currentColor}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .stamp{right:6vw;bottom:14vh;color:#fff}
+@media(max-width:700px){.hero .stamp{width:96px;height:96px;right:14px;bottom:8vh}}
+</style>
+<header class="hero" id="top">
+  <div class="bg" id="heroBg" role="img" aria-label="Table de brunch Dolce vue du dessus : msemen, œufs au plat, tartine et thé à la menthe"></div>
+  <div class="in">
+    <div class="kick">Brunch · Coffee · Matcha</div>
+    <h1><span>Une touche de douceur</span></h1>
+    <p>Brunch fait maison, matcha, pancakes et escale au Maghreb, au 20 rue du Chemin de Fer à Dunkerque.</p>
+    <div class="cta"><a class="btn pink" href="#reserver">Réserver une table</a><a class="btn line" href="#carte">Voir la carte</a></div>
+    <div class="open" id="openBadge"><i></i><span>…</span></div>
+  </div>
+  <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><defs><path id="c1" d="M65 65m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text><textPath href="#c1">FAIT MAISON · GOOD MOOD · GOOD FOOD ·</textPath></text><text x="65" y="74" text-anchor="middle" style="font:30px var(--script);letter-spacing:0">D</text></svg>
+</header>
+<style>
+.about .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.collage{position:relative;min-height:520px}
+.pola{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 22px 50px -22px rgba(58,38,24,.55);transition:transform .5s}
+.pola img{width:100%;height:100%;object-fit:cover;filter:sepia(.12)}
+.pola::after{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(239,183,181,.7);transform:rotate(-3deg)}
+.pola figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:20px var(--script);color:var(--soft)}
+.p1{width:62%;height:330px;left:0;top:10px;transform:rotate(-3deg)}
+.p2{width:56%;height:300px;right:0;top:190px;transform:rotate(4deg)}
+.collage:hover .p1{transform:rotate(-5deg) translateY(-6px)}.collage:hover .p2{transform:rotate(6deg) translateY(-6px)}
+.about .o3d{position:absolute;left:-30px;bottom:-40px;width:220px;height:220px}
+.about p{color:var(--soft);max-width:52ch}
+.about .facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.about .facts span{border:1px dashed var(--coffee);border-radius:999px;padding:5px 14px;font-size:14px;color:var(--coffee)}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}.collage{min-height:430px}.p1{height:260px}.p2{height:240px;top:150px}.about .o3d{width:150px;height:150px;left:-6px;bottom:-30px}.collage{margin-bottom:40px}}
+</style>
+<section class="band about" id="apropos">
+  <div class="wrap">
+    <div class="collage rv">
+      <figure class="pola p1" style="margin:0"><img src="img/avocat.jpg" alt="Tartines avocat, saumon et œufs brouillés avec salade" loading="lazy"><figcaption>Brunch o'clock</figcaption></figure>
+      <figure class="pola p2" style="margin:0"><img src="img/croque.jpg" alt="Croque, œufs au plat, salade et matcha latte" loading="lazy"><figcaption>Good mood, good food</figcaption></figure>
+      <div class="o3d" data-o="cup"></div>
+    </div>
+    <div class="rv">
+      <div class="kick">À propos</div>
+      <h2>C'est l'heure du brunch !</h2>
+      <p>Chez Dolce, tout est fait maison : pancakes et brioche perdue, gâteaux, msemen et harcha, tartines généreuses. Côté tasse, un café sélectionné chez un torréfacteur local et fraîchement moulu, des matchas à toutes les saveurs et le thé à la menthe à partager.</p>
+      <div class="facts"><span>Home made</span><span>Torréfacteur local</span><span>Matcha</span><span>Lait végétal dispo</span></div>
+      <a class="btn pink" href="#carte">Découvrir la carte</a>
+    </div>
+  </div>
+</section>
+<style>
+.trio{padding-top:0}
+.trio .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:center}
+.trio .o3d{height:200px;margin:0 auto -6px;width:200px}
+.trio h3{font:400 30px/1.1 var(--script)}
+.trio p{margin:6px auto 0;color:var(--soft);font-size:15px;max-width:26ch}
+@media(max-width:700px){.trio .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.trio .o3d{height:170px;width:170px}}
+</style>
+<section class="band trio" aria-label="Nos engagements">
+  <div class="wrap">
+    <div class="rv"><div class="o3d" data-o="whisk"></div><h3>Fait maison</h3><p>Pâtes, gâteaux et crèmes préparés ici, chaque jour.</p></div>
+    <div class="rv"><div class="o3d" data-o="cup"></div><h3>Café fraîchement moulu</h3><p>Sélectionné chez un torréfacteur local.</p></div>
+    <div class="rv"><div class="o3d" data-o="teapot"></div><h3>Escale au Maghreb</h3><p>Msemen, harcha et vrai thé marocain.</p></div>
+  </div>
+</section>
+<style>
+.resa{color:#fff;text-align:center;overflow:hidden;border-radius:50%/7%}
+.resa .bg{position:absolute;inset:0;background:url(img/salle.jpg) center/cover;filter:sepia(.25) brightness(.5)}
+.resa .wrap{position:relative;max-width:560px}
+.resa .kick{color:#fff;opacity:.85}
+.resa h2{font-size:clamp(40px,5.4vw,66px)}
+.resa form{display:grid;gap:14px;margin-top:30px;text-align:left}
+.resa label{font-size:13px;letter-spacing:.06em;opacity:.9}
+.resa select,.resa input{width:100%;min-height:48px;margin-top:6px;border:0;border-radius:999px;padding:0 20px;font:400 16px var(--sans);color:var(--ink);background:#fff}
+.resa .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.resa .btn{margin-top:8px;width:100%}
+.resa .msg{margin-top:18px;background:var(--paper);color:var(--ink);border-radius:22px;padding:20px;text-align:left;display:none}
+.resa .msg.on{display:block}
+.resa .msg p{margin:0 0 12px;font-size:15px}
+.resa .msg blockquote{margin:0 0 14px;padding:12px 16px;background:#fff;border-radius:14px;font-size:15px}
+.resa .msg .acts{display:flex;gap:10px;flex-wrap:wrap}
+.resa .msg .btn{width:auto;margin:0;min-height:44px}
+.resa .err{color:#ffd3cf;font-size:14px;min-height:20px}
+.resa .stamp{left:7vw;top:12%;color:var(--paper)}
+@media(max-width:700px){.resa .stamp{display:none}}
+</style>
+<section class="band resa" id="reserver">
+  <div class="bg" aria-hidden="true"></div>
+  <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><defs><path id="c2" d="M65 65m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text><textPath href="#c2">FRESH · AUTHENTIC · HOME MADE ·</textPath></text><text x="65" y="74" text-anchor="middle" style="font:30px var(--script);letter-spacing:0">♡</text></svg>
+  <div class="wrap rv">
+    <div class="kick">Réservez une table</div>
+    <h2>Nous vous accueillons sur place !</h2>
+    <form id="resa" novalidate>
+      <label>Nombre de personnes<select id="rN"><option>1 personne</option><option selected>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes</option><option>7 personnes ou plus</option></select></label>
+      <div class="row"><label>Date<input type="date" id="rD" required></label><label>Heure<select id="rH"></select></label></div>
+      <div class="err" id="rErr" role="alert"></div>
+      <button class="btn green" type="submit">Préparer ma réservation</button>
+    </form>
+    <div class="msg" id="rMsg" aria-live="polite">
+      <p>Votre message est prêt. Copiez-le et envoyez-le à Dolce sur Instagram :</p>
+      <blockquote id="rTxt"></blockquote>
+      <div class="acts"><button class="btn pink" type="button" id="rCopy">Copier le message</button><a class="btn line" href="https://ig.me/m/dolce.brunch.coffee" target="_blank" rel="noopener">Ouvrir Instagram</a></div>
+    </div>
+  </div>
+</section>
+<style>
+.carte .head{display:grid;grid-template-columns:190px 1fr 190px;align-items:center;text-align:center;gap:10px}
+.carte .o3d{height:190px}
+.carte h2 em{font-style:normal;background:linear-gradient(transparent 12%,var(--matcha) 12%,var(--matcha) 88%,transparent 88%);padding:0 .25em;border-radius:6px 14px 8px 12px;display:inline-block;transform:rotate(-1.5deg);color:#fff}
+.carte .sub{color:var(--soft);margin:8px 0 0}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:34px 0 26px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--coffee);background:transparent;color:var(--coffee);font:500 14px var(--sans);cursor:pointer;transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--coffee);color:var(--paper)}
+.menu{max-width:860px;margin:0 auto;background:#fbf6ee;border-radius:6px;padding:clamp(24px,4vw,48px);box-shadow:0 30px 60px -40px rgba(58,38,24,.6),inset 0 0 0 1px rgba(138,90,60,.18),inset 0 0 0 8px #fbf6ee,inset 0 0 0 9px rgba(138,90,60,.25)}
+.menu h3{font:600 26px var(--serif);letter-spacing:.08em;text-align:center;margin:6px 0 18px;text-transform:uppercase}
+.menu h3::before,.menu h3::after{content:"✦";font-size:12px;color:var(--rose2);margin:0 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 44px}
+.it{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.it b{font:600 20px/1.2 var(--serif)}
+.it .dots{flex:1;border-bottom:1.5px dotted rgba(138,90,60,.45);transform:translateY(-4px)}
+.it .pr{font:600 19px var(--serif);white-space:nowrap;color:var(--coffee)}
+.it small{display:block;font-size:13.5px;color:var(--soft);margin-top:2px;font-weight:300}
+.it>div{min-width:0}
+.note{text-align:center;color:var(--soft);font-size:14px;margin:20px 0 0}
+@media(max-width:760px){.carte .head{grid-template-columns:1fr}.carte .o3d{display:none}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band carte" id="carte">
+  <div class="wrap">
+    <div class="head">
+      <div class="o3d" data-o="spoon"></div>
+      <div class="rv"><div class="kick">Le menu</div><h2>Découvrez la <em>carte</em></h2><p class="sub">Voyage gourmand, des recettes qui font plaisir.</p></div>
+      <div class="o3d" data-o="pancakes"></div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="menu rv" id="menu" role="tabpanel"></div>
+    <p class="note">Lait végétal (avoine ou coco) + 0,50 €. La cuisine ferme 30 min avant la fermeture.</p>
+  </div>
+</section>
+<style>
+.formules{background:var(--paper2)}
+.formules .top{text-align:center;margin-bottom:44px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px)}
+.fc{background:#fff;padding:12px 12px 22px;box-shadow:0 26px 50px -30px rgba(58,38,24,.55);transition:transform .4s}
+.fc:nth-child(1){transform:rotate(-1.5deg)}.fc:nth-child(3){transform:rotate(1.5deg)}
+.fc:hover{transform:translateY(-8px) rotate(0)}
+.fc .ph{aspect-ratio:4/3;overflow:hidden}
+.fc img{width:100%;height:100%;object-fit:cover;filter:sepia(.12);transition:transform .7s}
+.fc:hover img{transform:scale(1.06)}
+.fc h3{font:400 32px/1.1 var(--script);margin:18px 8px 6px}
+.fc p{margin:0 8px;color:var(--soft);font-size:15px}
+@media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}.fc{transform:none!important}}
+</style>
+<section class="band formules" id="formules">
+  <div class="wrap">
+    <div class="top rv"><div class="kick">Nos formules</div><h2>Trois façons de bruncher</h2></div>
+    <div class="fgrid">
+      <article class="fc rv"><div class="ph"><img src="img/norvegienne.jpg" alt="Formule norvégienne : tartine avocat, saumon et œufs brouillés" loading="lazy"></div><h3>La Norvégienne</h3><p>Tartine avocat, saumon et œufs brouillés, petite salade.</p></article>
+      <article class="fc rv"><div class="ph"><img src="img/italienne.jpg" alt="Formule italienne : tartine tomates et fromage frais, salade" loading="lazy"></div><h3>L'Italienne</h3><p>Tartine tomates et fromage frais, balsamique, salade croquante.</p></article>
+      <article class="fc rv"><div class="ph"><img src="img/berkani.jpg" alt="Brunch Berkani : msemen, œufs au plat, olives et miel" loading="lazy"></div><h3>Le Berkani</h3><p>Msemen, œufs au plat, olives, miel et fromage, comme là-bas.</p></article>
+    </div>
+    <p class="note">Prix et composition des formules à voir sur place.</p>
+  </div>
+</section>
+<style>
+.event .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.event p{color:var(--soft);max-width:48ch}
+.event .pola{position:relative;height:420px;transform:rotate(2deg)}
+.event .tag{display:inline-block;margin:6px 0 24px;padding:6px 14px;border:1.5px solid var(--rose2);color:var(--rose2);border-radius:6px;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg)}
+@media(max-width:820px){.event .wrap{grid-template-columns:minmax(0,1fr)}.event .pola{height:300px}}
+</style>
+<section class="band event">
+  <div class="wrap">
+    <div class="rv"><div class="kick">Événements</div><h2>Brunch &amp; atelier peinture</h2>
+      <p>Un brunch gourmand et un atelier de peinture, le temps d'une matinée créative entre amis. Dolce organise aussi des moments à part tout au long de l'année.</p>
+      <span class="tag">Places limitées</span><br>
+      <a class="btn pink" href="https://www.instagram.com/dolce.brunch.coffee/" target="_blank" rel="noopener">Voir les prochaines dates</a></div>
+    <figure class="pola rv" style="margin:0"><img src="img/table.jpg" alt="Grande table de brunch Dolce vue du dessus" loading="lazy"><figcaption>Brunch entre amis</figcaption></figure>
+  </div>
+</section>
+<style>
+.coul{background:var(--ink);color:var(--paper);overflow:hidden}
+.coul .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.arch{position:relative;aspect-ratio:9/14;max-height:78vh;margin:0 auto;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 0 0 10px rgba(243,234,221,.08),0 40px 80px -30px #000}
+.arch video{width:100%;height:100%;object-fit:cover;display:block}
+.sound{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(243,234,221,.92);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.coul h2{color:var(--paper)}
+.coul .kick{color:var(--rose)}
+.coul p{opacity:.8;max-width:44ch}
+.coul ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.coul li{display:flex;gap:12px;align-items:center}
+.coul li::before{content:"✦";color:var(--matcha)}
+@media(max-width:820px){.coul .wrap{grid-template-columns:minmax(0,1fr)}.arch{max-height:none;width:min(100%,380px)}}
+</style>
+<section class="band coul" id="coulisses">
+  <div class="wrap">
+    <div class="rv"><div class="arch"><video id="v1" src="video/coulisses.mp4" poster="video/coulisses.jpg" muted loop playsinline preload="metadata" aria-label="En cuisine chez Dolce : sirops, gâteau, matcha versé, pancakes et clients en salle"></video><button class="sound" id="v1s" type="button">Plein écran</button></div></div>
+    <div class="rv"><div class="kick">En coulisses</div><h2>Le matcha, versé sous vos yeux</h2>
+      <p>Un gâteau qu'on découpe, le matcha qui coule sur le lait, les pancakes sur la plaque, et la salle qui se remplit. Le quotidien de Dolce.</p>
+      <ul><li>Matcha préparé au fouet</li><li>Pancakes cuits à la commande</li><li>Gâteaux maison chaque jour</li></ul></div>
+  </div>
+</section>
+<style>
+.infos .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:center}
+.infos .arch{aspect-ratio:9/14;max-height:72vh;box-shadow:0 30px 70px -30px rgba(58,38,24,.7)}
+.hours{background:#fbf6ee;border-radius:6px;padding:clamp(22px,3vw,36px);box-shadow:inset 0 0 0 1px rgba(138,90,60,.2)}
+.hours table{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:9px 0;border-bottom:1px dotted rgba(138,90,60,.35)}
+.hours td:last-child{text-align:right;white-space:nowrap;font:600 18px var(--serif)}
+.hours tr.today td{color:var(--rose2)}
+.hours tr.today td:first-child::after{content:" · aujourd'hui";font-size:13px}
+.addr{margin:22px 0 4px;font:600 22px/1.3 var(--serif)}
+.infos .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media(max-width:820px){.infos .wrap{grid-template-columns:minmax(0,1fr)}.infos .arch{width:min(100%,340px)}}
+</style>
+<section class="band infos" id="infos">
+  <div class="wrap">
+    <div class="rv"><div class="arch"><video id="v2" src="video/devanture.mp4" poster="video/devanture.jpg" muted loop playsinline preload="metadata" aria-label="La devanture de Dolce au 20 rue du Chemin de Fer"></video></div></div>
+    <div class="rv">
+      <div class="kick">Nous trouver</div><h2>See you au 20 rue du Chemin de Fer</h2>
+      <p class="addr">20 rue du Chemin de Fer<br>59140 Dunkerque</p>
+      <div class="hours"><table><tbody id="hrs"></tbody></table><p class="note" style="text-align:left;margin-top:12px">La cuisine ferme 30 min avant la fermeture.</p></div>
+      <div class="acts"><a class="btn pink" href="https://www.google.com/maps/search/?api=1&amp;query=20+rue+du+Chemin+de+Fer+59140+Dunkerque" target="_blank" rel="noopener">Itinéraire</a><a class="btn line" href="https://www.instagram.com/dolce.brunch.coffee/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+  </div>
+</section>
+<style>
+.gal{padding-top:0}
+.gal .top{text-align:center;margin-bottom:34px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:4px;filter:sepia(.12);transition:transform .6s,filter .6s}
+.mosaic div{overflow:hidden;border-radius:4px}
+.mosaic div:hover img{transform:scale(1.07);filter:none}
+.mosaic .t{grid-row:span 2}.mosaic .w{grid-column:span 2}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
+</style>
+<section class="band gal">
+  <div class="wrap">
+    <div class="top rv"><div class="kick">Restez informé</div><h2>Suivez-nous sur Instagram</h2><p class="sub" style="color:var(--soft)">@dolce.brunch.coffee · nouveautés, événements et carte du moment.</p></div>
+    <div class="mosaic rv">
+      <div class="t"><img src="img/matcha.jpg" alt="Iced matcha latte dans un verre strié" loading="lazy"></div>
+      <div class="w"><img src="img/salle.jpg" alt="La salle de Dolce avec matcha, iced latte, msemen et pancakes" loading="lazy"></div>
+      <div class="t"><img src="img/carrot.jpg" alt="Carrot cake et matcha fraise" loading="lazy"></div>
+      <div><img src="img/viennois.jpg" alt="Chocolat viennois à la chantilly" loading="lazy"></div>
+      <div><img src="img/cafe.jpg" alt="Cappuccino, café de torréfacteur local fraîchement moulu" loading="lazy"></div>
+    </div>
+    <p style="text-align:center;margin-top:30px"><a class="btn green" href="https://www.instagram.com/dolce.brunch.coffee/" target="_blank" rel="noopener">@dolce.brunch.coffee</a></p>
+  </div>
+</section>
+<style>
+footer{background:var(--ink);color:var(--paper);padding:56px max(6vw,18px) 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:end}
+footer p{margin:4px 0;opacity:.75}
+footer a{opacity:.9}
+.mb{display:none}
+@media(max-width:700px){footer{padding-bottom:100px}.mb{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40}}
+</style>
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top" style="color:var(--paper)"><b>DOLCE</b><span>BRUNCH &amp; COFFEE</span></a><p style="margin-top:14px">20 rue du Chemin de Fer, 59140 Dunkerque</p><p>Snapchat : Dolce-brunch · Instagram : @dolce.brunch.coffee</p></div>
+    <div style="text-align:right"><p><a href="#mentions">Mentions légales</a></p><p>Site réalisé par <a href="https://rapidbot.fr" target="_blank" rel="noopener">Atelier Yacine</a></p></div>
+  </div>
+</footer>
+<a class="btn pink mb" href="#reserver">Réserver une table</a>
+<script>
+{
+const $=id=>document.getElementById(id);
+const H={1:['Lundi',540,1110],2:['Mardi',540,1050],3:['Mercredi',0,0],4:['Jeudi',600,1110],5:['Vendredi',540,1110],6:['Samedi',600,1110],0:['Dimanche',600,1110]};
+const fmt=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+const now=new Date(),today=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+$('hrs').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr${d===today?' class="today"':''}><td>${H[d][0]}</td><td>${H[d][2]?fmt(H[d][1])+' – '+fmt(H[d][2]):'Fermé'}</td></tr>`).join('');
+const t=H[today],open=t[2]&&mins>=t[1]&&mins<t[2],ob=$('openBadge');
+ob.classList.toggle('closed',!open);
+ob.querySelector('span').textContent=open?`Ouvert aujourd'hui jusqu'à ${fmt(t[2])}`:(t[2]&&mins<t[1]?`Ouvre aujourd'hui à ${fmt(t[1])}`:'Fermé pour le moment');
+const M={
+ 'Sucré':[['Pancakes & brioche',[['Pancakes','4,90 €','Nappage au choix : Nutella, Bueno, sirop d\'érable, Spéculoos, caramel beurre salé ou coulis de fruits rouges'],['Brioche perdue','5,50 €','Même nappage au choix'],['Supplément nappage','+ 0,50 €'],['Fraises, framboises, bananes, chantilly ou glace vanille','+ 1,00 €']]],
+  ['Signatures',[['Pistachio','8,90 €','Crème mascarpone pistache, fruits rouges, coulis de fruits rouges'],['Sista','7,50 €','Nutella, caramel, banane, éclats de noisette, chantilly'],['Bella','7,50 €','Nutella, cookie, glace vanille'],['Tiramisu','8,50 €','Crème mascarpone, poudre cacao, shot espresso']]],
+  ['Nos gâteaux',[['Carrot cake','3,90 €'],['Cheesecake','3,90 €'],['Tiramisu','3,90 €']]]],
+ 'Escale au Maghreb':[['Escale au Maghreb',[['Msemen','2,90 €','Accompagnement au choix : miel, Nutella, fromage ou confiture'],['Harcha','2,90 €','Même accompagnement au choix'],['Msemen croque','4,50 €','Msemen façon croque-monsieur'],['Msemen cheese miel','4,50 €','Msemen, cheese et miel'],['Thé marocain','2,90 €'],['Grande théière (5 max)','4,90 €']]]],
+ 'Cafés & thés':[['Coin café et thé',[['Expresso','2,00 €'],['Double expresso','2,50 €'],['Café au lait · nos nos','3,90 €'],['Cappuccino','3,90 €'],['Latte macchiato','4,50 €','Caramel, vanille, cookie ou noisette'],['Chocolat chaud','3,90 €'],['Viennois','4,50 €'],['Thé marocain','2,90 €']]]],
+ 'Matcha & iced':[['Matcha & iced coffee',[['Matcha latte','4,90 €'],['Matcha rose','5,50 €'],['Matcha vanille','5,50 €'],['Matcha noisette','5,50 €'],['Matcha fraise','5,50 €'],['Matcha mango','5,50 €'],['Matcha érable & fleur de sel','5,50 €'],['Iced coffee','5,50 €','Caramel, vanille, cookie, noisette ou pistache'],['Latte tiramisu','6,50 €','Froid ou chaud · crème de tiramisu et cacao'],['Latte cinnamon','6,50 €','Froid ou chaud · crème cinnamon et cannelle'],['Dalgona','6,50 €','Mousse de café, lait et sirop de votre choix']]]],
+ 'Jus & cocktails':[['Jus & cocktails',[['Jus avocat','4,50 €'],['Jus protéiné','5,90 €','Avocat, datte, amande'],['Jus de banane','3,90 €','Banane, lait'],['Jus d\'orange','3,90 €'],['Smoothie exotique','5,50 €','Mangue, ananas'],['Smoothie velvet','5,50 €','Fraise, banane'],['Marrakchi','5,50 €','Fraise, jus d\'orange, cannelle'],['Joséphine Baker','5,50 €','Coco, mangue, passion'],['Mojito','5,50 €','Menthe, fraise, mangue'],['Canette','2,00 €'],['Eau','1,50 €']]]]};
+const keys=Object.keys(M),tabs=$('tabs'),menu=$('menu');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  menu.innerHTML=M[k].map(([h,items])=>`<h3>${esc(h)}</h3><div class="cols">${items.map(([n,p,d])=>`<div class="it"><div><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</div><span class="dots"></span><span class="pr">${esc(p)}</span></div>`).join('')}</div>`).join('')};
+tabs.innerHTML=keys.map(k=>`<button role="tab" type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...tabs.children],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();show(n.dataset.k)});
+show(keys[0]);
+const rD=$('rD'),rH=$('rH'),rErr=$('rErr');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let d0=new Date();if(d0.getDay()===3)d0.setDate(d0.getDate()+1);rD.min=iso(new Date());rD.value=iso(d0);
+const fillH=()=>{const [y,m,d]=rD.value.split('-').map(Number);if(!y){rH.innerHTML='';return}const h=H[new Date(y,m-1,d).getDay()];
+  if(!h[2]){rH.innerHTML='<option>Fermé le mercredi</option>';rErr.textContent='Dolce est fermé le mercredi, choisissez un autre jour.';return}
+  rErr.textContent='';const o=[];for(let x=h[1];x<=h[2]-60;x+=30)o.push(`<option>${fmt(x)}</option>`);rH.innerHTML=o.join('')};
+rD.addEventListener('change',fillH);fillH();
+$('resa').addEventListener('submit',e=>{e.preventDefault();if(!rD.value){rErr.textContent='Choisissez une date.';return}
+  const [y,m,d]=rD.value.split('-').map(Number),dt=new Date(y,m-1,d);if(!H[dt.getDay()][2]){fillH();return}
+  $('rTxt').textContent=`Bonjour Dolce ! Je souhaite réserver une table pour ${$('rN').value} le ${dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${rH.value}. Merci !`;
+  $('rMsg').classList.add('on')});
+$('rCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('rTxt').textContent);e.currentTarget.textContent='Copié ✓'}catch(_){e.currentTarget.textContent='Sélectionnez le texte pour le copier'}});
+const vio=new IntersectionObserver(es=>es.forEach(en=>{en.isIntersecting?en.target.play().catch(()=>{}):en.target.pause()}),{threshold:.25});
+[$('v1'),$('v2')].forEach(v=>vio.observe(v));
+$('v1s').addEventListener('click',()=>{const v=$('v1');v.muted=false;try{(v.requestFullscreen||v.webkitEnterFullscreen||v.webkitRequestFullscreen).call(v)}catch(_){}v.play().catch(()=>{})});
+const rv=[...document.querySelectorAll('.rv')],sh=el=>el.classList.add('in');
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){sh(en.target);io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'});rv.forEach(el=>io.observe(el));
+const nav=$('nav'),hb=$('heroBg');
+const onS=()=>{const y=scrollY;nav.classList.toggle('solid',y>innerHeight*.6);if(y<innerHeight)hb.style.setProperty('--hz',1.08+y/innerHeight*.12);for(const el of rv)if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight)sh(el)};
+addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const canvas=document.getElementById('gl');
+let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){canvas.remove()}
+if(R){
+const small=innerWidth<760;
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.setScissorTest(true);R.setClearColor(0,0);
+const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+scene.add(new THREE.HemisphereLight(0xfff4e6,0x8a6a50,.6));
+const key=new THREE.DirectionalLight(0xfff0dc,2.2);key.position.set(3,5,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffc9c0,1.2);rim.position.set(-4,2,-3);scene.add(rim);
+const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+const metal=new THREE.MeshStandardMaterial({color:0xe4e2df,metalness:1,roughness:.18});
+const silver=new THREE.MeshStandardMaterial({color:0xd9d6d0,metalness:1,roughness:.26});
+const L=(pts,seg=64)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);
+
+// assiette beige à bord ondulé (comme leurs assiettes)
+const plate=(r=1)=>{const g=L([[0,0],[.7*r,0],[.74*r,.02],[.93*r,.075],[r,.095],[.985*r,.11],[.93*r,.1],[.72*r,.045],[0,.04]],96);
+  const p=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const rr=Math.hypot(v.x,v.z);if(rr>.74*r){const a=Math.atan2(v.z,v.x),k=1+.022*Math.sin(a*26);p.setXYZ(i,v.x*k,v.y+.012*Math.cos(a*26)*(rr-.74*r)/(.26*r),v.z*k)}}g.computeVertexNormals();
+  return new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:0xdcbf98,roughness:.35,clearcoat:.6,clearcoatRoughness:.3}))};
+
+const objs={};
+// 1. la tasse rayée brune et crème
+{const g=new THREE.Group();
+ const stripe=tex(1024,256,(c,w,h)=>{c.fillStyle='#f2e6d4';c.fillRect(0,0,w,h);for(let i=0;i<18;i++){const x=i*w/18;c.fillStyle='#6a3a22';c.beginPath();c.moveTo(x+8,h*.04);for(let y=0;y<=h*.93;y+=8)c.lineTo(x+8+Math.sin(y*.05+i)*3,h*.04+y);for(let y=h*.93;y>=0;y-=8)c.lineTo(x+w/36+Math.sin(y*.06+i*2)*3,h*.04+y);c.fill()}});
+ const outer=new THREE.Mesh(L([[0,0],[.36,0],[.4,.02],[.42,.08],[.43,.92],[.44,.985],[.43,1]],96),new THREE.MeshPhysicalMaterial({map:stripe,roughness:.25,clearcoat:.8,clearcoatRoughness:.15}));
+ const inner=new THREE.Mesh(L([[.43,1],[.41,1.004],[.39,.97],[.38,.9],[.37,.15],[0,.11]],96),new THREE.MeshPhysicalMaterial({color:0xf2e6d4,roughness:.25,clearcoat:.8,side:THREE.DoubleSide}));
+ const latte=tex(256,256,(c)=>{const r=c.createRadialGradient(128,128,10,128,128,128);r.addColorStop(0,'#b98552');r.addColorStop(1,'#7a4a28');c.fillStyle=r;c.fillRect(0,0,256,256);c.fillStyle='rgba(250,238,220,.95)';c.beginPath();c.moveTo(128,200);c.bezierCurveTo(40,140,70,60,128,95);c.bezierCurveTo(186,60,216,140,128,200);c.fill();c.strokeStyle='rgba(185,133,82,.9)';c.lineWidth=5;for(let i=0;i<4;i++){c.beginPath();c.arc(128,130-i*12,30-i*6,Math.PI*.15,Math.PI*.85);c.stroke()}});
+ const coffee=new THREE.Mesh(new THREE.CircleGeometry(.375,48),new THREE.MeshStandardMaterial({map:latte,roughness:.35}));coffee.rotation.x=-Math.PI/2;coffee.position.y=.86;
+ const handle=new THREE.Mesh(new THREE.TorusGeometry(.2,.055,16,40,Math.PI*1.15),new THREE.MeshPhysicalMaterial({color:0x6a3a22,roughness:.25,clearcoat:.8}));handle.position.set(.47,.52,0);handle.rotation.z=-Math.PI*.575;
+ const pl=plate(.85);pl.position.y=-.1;
+ g.add(outer,inner,coffee,handle,pl);objs.cup={g,cy:.45,d:3.4,el:.38}}
+// 2. le fouet
+{const g=new THREE.Group(),Lw=1.3,Rw=.36,N=9;
+ for(let k=0;k<N;k++){const th=k*Math.PI/N,pts=[];for(let i=0;i<=80;i++){const a=i/80*Math.PI*2,t=(1-Math.cos(a))/2,x=Rw*Math.sin(a)*(.18+.82*Math.pow(t,.75));pts.push(new THREE.Vector3(x*Math.cos(th),t*Lw,x*Math.sin(th)))}
+   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),160,.011,6,true),metal))}
+ const fer=new THREE.Mesh(new THREE.CylinderGeometry(.075,.07,.2,32),metal);fer.position.y=-.08;
+ const wood=new THREE.Mesh(L([[0,-.95],[.06,-.95],[.085,-.9],[.09,-.6],[.08,-.2],[.072,-.18],[0,-.18]],40),new THREE.MeshStandardMaterial({color:0xa8744a,roughness:.55}));
+ g.add(fer,wood);g.rotation.z=.32;objs.whisk={g,cy:.2,d:4.4,el:.15}}
+// 3. la théière marocaine
+{const g=new THREE.Group();
+ const engr=tex(512,256,(c,w,h)=>{c.fillStyle='#808080';c.fillRect(0,0,w,h);c.strokeStyle='#d0d0d0';c.lineWidth=3;for(let x=0;x<w;x+=32)for(let y=0;y<h;y+=32){c.beginPath();c.moveTo(x+16,y);c.lineTo(x+32,y+16);c.lineTo(x+16,y+32);c.lineTo(x,y+16);c.closePath();c.stroke();c.beginPath();c.arc(x+16,y+16,4,0,7);c.stroke()}});
+ const mat=new THREE.MeshStandardMaterial({color:0xdedad3,metalness:1,roughness:.24,bumpMap:engr,bumpScale:.6});
+ g.add(new THREE.Mesh(L([[0,0],[.3,0],[.29,.04],[.25,.08],[.38,.18],[.47,.34],[.46,.52],[.37,.67],[.23,.78],[.17,.84],[.2,.9],[.23,.95],[.2,.985],[.15,1.08],[.08,1.17],[.05,1.21],[.075,1.27],[.035,1.33],[0,1.35]],80),mat));
+ const sp=new THREE.CatmullRomCurve3([new THREE.Vector3(.4,.34,0),new THREE.Vector3(.6,.52,0),new THREE.Vector3(.76,.82,0),new THREE.Vector3(.9,1.02,0),new THREE.Vector3(.98,1.06,0)]);
+ g.add(new THREE.Mesh(new THREE.TubeGeometry(sp,40,.04,12),silver));
+ const hd=new THREE.CatmullRomCurve3([new THREE.Vector3(-.3,.78,0),new THREE.Vector3(-.62,.82,0),new THREE.Vector3(-.74,.6,0),new THREE.Vector3(-.62,.36,0),new THREE.Vector3(-.42,.3,0)]);
+ g.add(new THREE.Mesh(new THREE.TubeGeometry(hd,40,.032,12),new THREE.MeshStandardMaterial({color:0x2c211b,roughness:.5})));
+ objs.teapot={g,cy:.62,d:4.2,el:.2}}
+// 4. la cuillère
+{const g=new THREE.Group();
+ const bowl=new THREE.SphereGeometry(.5,48,24,0,Math.PI*2,Math.PI/2,Math.PI/2);bowl.scale(.42,.16,.62);
+ g.add(new THREE.Mesh(bowl,new THREE.MeshStandardMaterial({color:0xe4e2df,metalness:1,roughness:.15,side:THREE.DoubleSide})));
+ const s=new THREE.Shape();s.moveTo(-.035,0);s.bezierCurveTo(-.03,.45,-.06,.8,-.075,1);s.quadraticCurveTo(0,1.12,.075,1);s.bezierCurveTo(.06,.8,.03,.45,.035,0);s.closePath();
+ const hg=new THREE.ExtrudeGeometry(s,{depth:.025,bevelEnabled:true,bevelThickness:.01,bevelSize:.01,bevelSegments:3,curveSegments:16});
+ hg.rotateX(Math.PI/2);hg.translate(0,0,.27);const hp=hg.attributes.position;for(let i=0;i<hp.count;i++){const z=hp.getZ(i);hp.setY(i,hp.getY(i)+Math.pow(Math.max(z-.27,0),1.6)*.12)}hg.computeVertexNormals();
+ g.add(new THREE.Mesh(hg,metal));g.position.z=-.35;
+ g.rotation.x=-Math.PI/2+.35;g.position.set(0,.05,0);const w=new THREE.Group();w.add(g);w.rotation.z=.22;objs.spoon={g:w,cy:.5,d:4.3,el:.12}}
+// 5. les pancakes
+{const g=new THREE.Group();
+ const pt=tex(512,256,(c,w,h)=>{c.fillStyle='#e7b778';c.fillRect(0,0,w,h);c.fillStyle='#a8622a';c.fillRect(0,0,w,h*.42);for(let i=0;i<900;i++){c.fillStyle=`rgba(${120+Math.random()*60},${60+Math.random()*30},20,${Math.random()*.5})`;c.beginPath();c.arc(Math.random()*w,Math.random()*h*.42,1+Math.random()*4,0,7);c.fill()}const gr=c.createLinearGradient(0,h*.38,0,h*.5);gr.addColorStop(0,'rgba(168,98,42,1)');gr.addColorStop(1,'rgba(231,183,120,1)');c.fillStyle=gr;c.fillRect(0,h*.38,w,h*.12)});
+ const pg=L([[0,0],[.56,0],[.61,.025],[.625,.055],[.61,.085],[.56,.105],[0,.105]],64);
+ const pmat=new THREE.MeshStandardMaterial({map:pt,roughness:.75});
+ for(let i=0;i<4;i++){const m=new THREE.Mesh(pg,pmat);m.position.set((Math.random()-.5)*.05,.06+i*.1,(Math.random()-.5)*.05);m.rotation.y=Math.random()*6;g.add(m)}
+ const syr=new THREE.MeshPhysicalMaterial({color:0x8a3c0c,roughness:.08,clearcoat:1,transparent:true,opacity:.92});
+ const sy=new THREE.Mesh(L([[0,0],[.45,0],[.47,.012],[.4,.035],[0,.045]],48),syr);sy.position.y=.465;g.add(sy);
+ [[.3,.2],[2.2,.14],[4.1,.24]].forEach(([a,l])=>{const d=new THREE.Mesh(new THREE.CapsuleGeometry(.03,l,4,10),syr);d.position.set(Math.cos(a)*.6,.43-l/2,Math.sin(a)*.6);d.scale.z=.55;d.rotation.y=-a;g.add(d)});
+ const bu=new THREE.Mesh(new THREE.BoxGeometry(.17,.08,.15,2,2,2),new THREE.MeshStandardMaterial({color:0xf6e3a1,roughness:.4}));bu.position.set(.05,.53,.02);bu.rotation.y=.4;g.add(bu);
+ const berry=new THREE.MeshStandardMaterial({color:0x2a2850,roughness:.45}),straw=new THREE.MeshPhysicalMaterial({color:0xc8263a,roughness:.3,clearcoat:.6});
+ [[.25,.52,-.1],[-.18,.51,.2],[.7,.1,.3],[-.75,.1,-.1],[.1,.1,.78]].forEach(p=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),berry);b.position.set(...p);g.add(b)});
+ [[-.2,.52,-.18,.3],[.8,.12,-.35,1.2],[-.5,.11,.62,2.4]].forEach(([x,y,z,r])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.09,20,14,0,Math.PI*2,0,Math.PI/2),straw);s.scale.set(1,1.3,.8);s.position.set(x,y,z);s.rotation.set(0,r,Math.PI/2.3);g.add(s)});
+ const pl=plate(1.15);g.add(pl);objs.pancakes={g,cy:.25,d:4.6,el:.55}}
+
+Object.values(objs).forEach(o=>{o.g.visible=false;scene.add(o.g)});
+const cam=new THREE.PerspectiveCamera(30,1,.05,50);
+const slots=[...document.querySelectorAll('.o3d')].map((el,i)=>({el,o:objs[el.dataset.o],ph:i*1.7}));
+let W=0,Hh=0;const size=()=>{const w=innerWidth,h=canvas.clientHeight||innerHeight;if(w===W&&Math.abs(h-Hh)<140)return;W=w;Hh=h;R.setSize(w,h,false)};size();addEventListener('resize',size);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastY=scrollY,vel=0;addEventListener('scroll',()=>{vel+=Math.abs(scrollY-lastY);lastY=scrollY},{passive:true});
+const clock=new THREE.Clock();
+(function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;
+  vel*=Math.pow(.05,dt);const boost=1+Math.min(vel/300,3);
+  R.setScissor(0,0,W,Hh);R.setViewport(0,0,W,Hh);R.clear();
+  for(const s of slots){const r=s.el.getBoundingClientRect();if(r.bottom<0||r.top>Hh||r.width<2||getComputedStyle(s.el).display==='none')continue;
+    const o=s.o,g=o.g;g.visible=true;
+    const spin=reduce?0:dt*.9*boost;g.userData.rot=(g.userData.rot||0);
+    s.rot=(s.rot||s.ph)+spin;
+    const y=Hh-r.bottom;R.setViewport(r.left,y,r.width,r.height);R.setScissor(r.left,y,r.width,r.height);
+    cam.aspect=r.width/r.height;cam.updateProjectionMatrix();
+    cam.position.set(0,o.cy+Math.sin(o.el)*o.d,Math.cos(o.el)*o.d);cam.lookAt(0,o.cy,0);
+    const baseRot=g.rotation.clone();g.rotation.y=baseRot.y+s.rot;g.position.y=reduce?0:Math.sin(T*1.4+s.ph)*.05;
+    R.render(scene,cam);g.rotation.copy(baseRot);g.visible=false}
+})();
+}
+</script>
+
+</body>
+</html>

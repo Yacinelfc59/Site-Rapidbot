@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolce · deux maquettes</title>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#fdf3f4;color:#2b2326;font:400 16px/1.6 Raleway,system-ui,sans-serif;display:grid;place-items:center;padding:40px 18px}
+h1{font:400 clamp(40px,7vw,64px)/1.1 "Kaushan Script",cursive;text-align:center;margin:0}
+p{text-align:center;color:#5d5558;margin:10px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:860px;width:100%}
+a{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 26px 60px -34px rgba(0,0,0,.35);transition:transform .3s}
+a:hover{transform:translateY(-6px)}
+img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+a div{padding:18px 22px 22px}
+b{display:block;font:400 30px/1.2 "Kaushan Script",cursive}
+span{font-size:14.5px;color:#5d5558}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Dolce · Brunch &amp; Coffee</h1>
+  <p>Deux propositions de site. Ouvrez-les sur votre téléphone et dites-moi laquelle vous préférez.</p>
+  <div class="grid">
+    <a href="version-1/"><img src="version-1/img/hero.jpg" alt="Aperçu de la version vintage"><div><b>Version 1 · Vintage</b><span>Papier crème, photos polaroïd, carte de café à l'ancienne et objets 3D.</span></div></a>
+    <a href="version-2/"><img src="version-2/video/hero.jpg" alt="Aperçu de la version vidéo"><div><b>Version 2 · Pastel</b><span>Vidéo en plein écran, fond blanc et rose, boutons au pinceau et objets 3D.</span></div></a>
+  </div>
+</main>
+</body>
+</html>
