@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Jolie Bougie</title>
+<meta name="claude:search" content="Site vitrine en 3D pour une petite marque de bougies et fondants parfumés faits main. Une bougie réaliste en 3D s'allume dans la pénombre et la caméra tourne autour d'elle au défilement, puis des photos d'ambiance s'ouvrent dans une arche, une vitrine fait tourner les produits en carrousel 3D et une poussière d'or forme le logo, suivie de la collection de Noël, de la collection permanente et des étapes pour commander par message. Ambiance chocolat, crème, terracotta et bordeaux, façon boutique de luxe.">
+<meta name="description" content="Ma Jolie Bougie : bougies et fondants parfumés faits main, collection de Noël, bougie Casse-Noisette, fondants pivoine. Commandez en message sur Instagram.">
+<meta property="og:title" content="Ma Jolie Bougie · Bougies parfumées faites main">
+<meta property="og:description" content="Bougies locales, fabriquées avec passion. Pour offrir ou se faire plaisir.">
+<meta property="og:image" content="img/cassenoisette.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1210'/%3E%3Cpath d='M32 10c6 8 8 13 8 17a8 8 0 0 1-16 0c0-4 2-9 8-17z' fill='%23f2b66d'/%3E%3Crect x='22' y='34' width='20' height='22' rx='3' fill='%23f6ece0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tendre, chaleureux, précieux, comme une boutique de bougies le soir.
+   IDEA: une vitrine éclairée à la bougie : la nuit en haut, la boutique crème en dessous.
+   PICTURE: une bougie sculptée en 3D qui tombe sur un rondin, s'allume et tourne au défilement.
+   COLOUR and TYPE: chocolat nuit, crème, terracotta et bordeaux de l'Insta, or en touche ; Cormorant + Jost.
+   LAYOUT: scène 3D fixe derrière les bandes sombres, bandes crème opaques par-dessus pour la collection. */
+:root{color-scheme:light dark;--night:#1b1210;--night2:#2a1b16;--cream:#f6ece0;--cream2:#efe1d0;--ink:#3b2a22;--rose:#cf8a72;--wine:#7d1d27;--gold:#d2ad6e;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--cream);font:300 17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{position:relative;padding:clamp(56px,8vw,120px) max(6vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;transition:transform .3s,background .3s,box-shadow .3s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#scene{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+.nogl #scene{display:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .4s,backdrop-filter .4s}
+nav.solid{background:rgba(27,18,16,.94)}
+.logo{font:500 24px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.logo i{color:var(--gold)}
+.links{display:flex;gap:26px;align-items:center;font-size:15px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1}
+.links .btn{background:var(--cream);color:var(--night);min-height:42px;padding:0 20px;opacity:1}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+</style>
+<nav id="nav">
+  <a class="logo" href="#top">Ma <i>Jolie</i> Bougie</a>
+  <div class="links">
+    <a href="#noel">Noël</a><a href="#collection">Collection</a><a href="#commander">Commander</a>
+    <a class="btn" href="https://ig.me/m/ma_jolie_.bougie" target="_blank" rel="noopener">Commander</a>
+  </div>
+</nav>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<style>
+.hero{position:relative;z-index:1;min-height:100svh;display:grid;align-items:center;padding:110px max(6vw,18px) 60px}
+.hero .wrap{width:100%}
+.kick{font:400 15px var(--sans);color:var(--gold);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.kick::before{content:"";width:34px;height:1px;background:var(--gold)}
+.title{font-size:clamp(64px,11vw,168px);font-weight:400;line-height:.88;max-width:8ch}
+.title .l{display:inline-block;opacity:0;transform:translateY(-120px) rotate(-8deg);animation:drop .9s cubic-bezier(.2,1.4,.35,1) forwards}
+.title em{color:var(--rose);font-weight:400}
+@keyframes drop{to{opacity:1;transform:none}}
+.lede{max-width:30ch;font-size:clamp(18px,1.6vw,21px);margin:28px 0 34px;opacity:.88}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.b1{background:var(--rose);color:#fff;box-shadow:0 10px 40px -10px rgba(207,138,114,.7)}
+.b2{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,236,224,.35)}
+.scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollhint span{width:1px;height:42px;background:linear-gradient(var(--cream),transparent);animation:hint 2s infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(27,18,16,.85));z-index:-1;pointer-events:none;display:none}@media(max-width:760px){.hero::after{display:block}}
+.nogl .hero{background:radial-gradient(60% 60% at 75% 50%,rgba(242,182,109,.25),transparent 70%)}
+@media(max-width:760px){.hero{align-items:end;padding-bottom:110px}.title{font-size:clamp(58px,17vw,96px)}.lede{margin:18px 0 26px}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kick">Mini-entreprise ISJ LL · Bougies locales</div>
+    <h1 class="title" id="title" aria-label="Ma Jolie Bougie">Ma Jolie <em>Bougie</em></h1>
+    <p class="lede">Bougies et fondants parfumés, fabriqués avec passion et créativité. Pour offrir ou se faire plaisir.</p>
+    <div class="cta">
+      <a class="btn b1" href="#noel">Voir la collection</a>
+      <a class="btn b2" href="https://ig.me/m/ma_jolie_.bougie" target="_blank" rel="noopener">Écrire sur Instagram</a>
+    </div>
+  </div>
+  <div class="scrollhint">Faites défiler<span></span></div>
+</header>
+
+<style>
+.story{position:relative;z-index:1;height:230vh}
+.story .stick{position:sticky;top:0;height:100svh;display:grid;align-items:center;padding:0 max(6vw,18px);overflow:hidden}
+.story .line{position:absolute;left:max(6vw,18px);max-width:min(46vw,560px);font:400 clamp(40px,6vw,88px)/1 var(--serif);opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s}
+.story .line small{display:block;font:300 17px/1.6 var(--sans);opacity:.75;margin-top:18px;max-width:34ch}
+.story .line.on{opacity:1;transform:none}
+.story .line i{color:var(--gold)}
+.story .count{position:absolute;right:max(6vw,18px);bottom:40px;font:400 15px var(--sans);opacity:.5}
+@media(max-width:760px){.story .line{max-width:none;right:18px;top:auto;bottom:16vh;font-size:clamp(38px,11vw,56px)}}
+</style>
+<section class="story" id="story" aria-label="Notre savoir-faire">
+  <div class="stick">
+    <h2 class="line">Coulée <i>à la main.</i><small>Chaque bougie est fabriquée une à une, avec passion et créativité.</small></h2>
+    <h2 class="line">Parfumée <i>avec soin.</i><small>Vanille, popcorn, fleurs de coton, rose éternelle, biscuits sablés…</small></h2>
+    <h2 class="line">Pensée <i>pour offrir.</i><small>Des pièces sculptées qui font de jolis cadeaux, ou un petit plaisir rien que pour soi.</small></h2>
+    <div class="count" id="count">01 / 03</div>
+  </div>
+</section>
+
+<style>
+.marquee{position:relative;z-index:2;background:var(--wine);color:var(--cream);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marquee div{display:inline-flex;gap:48px;animation:mq 38s linear infinite;font:italic 400 clamp(28px,4vw,48px)/1 var(--serif)}
+.marquee span::after{content:"✦";font-style:normal;font-size:.5em;color:var(--gold);margin-left:48px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+
+<style>
+.amb{position:relative;z-index:2;height:270vh;background:var(--night)}
+.amb .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.amb .frame{position:absolute;left:50%;top:50%;width:var(--w,34vw);height:var(--h,64vh);transform:translate(-50%,-50%);border-radius:var(--r,999px) var(--r,999px) 18px 18px;overflow:hidden;z-index:2;box-shadow:0 40px 120px -40px rgba(0,0,0,.8)}
+.amb .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.15))}
+.amb .frame .p2{opacity:var(--x,0);object-position:28% 85%}
+.amb .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(27,18,16,0) 55%,rgba(27,18,16,.55))}
+.amb .big{position:absolute;font:italic 400 clamp(84px,16vw,260px)/.85 var(--serif);color:var(--cream);white-space:nowrap;pointer-events:none}
+.amb .big.l{left:4vw;top:16vh;z-index:1;transform:translateX(var(--tl,0))}
+.amb .big.r{right:4vw;bottom:14vh;z-index:3;color:var(--gold);transform:translateX(var(--tr,0));text-shadow:0 10px 50px rgba(0,0,0,.45)}
+.amb .cap{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:4;width:min(90vw,460px);text-align:center;font-size:17px;opacity:var(--co,0);transition:opacity .3s}
+.amb .cap b{display:block;font:500 30px/1.1 var(--serif);margin-bottom:6px}
+.amb svg.star{position:absolute;z-index:4;color:var(--gold)}
+@media(max-width:760px){.amb .big.l{top:14vh}.amb .big.r{bottom:24vh}}
+</style>
+<section class="amb" id="ambiance" aria-label="Ambiance">
+  <div class="stick">
+    <h2 class="big l" aria-hidden="true">L'heure</h2>
+    <div class="frame" id="frame">
+      <img src="img/ambiance-douce.jpg" alt="Deux bougies allumées sur un plateau en bois, à côté d'un bouquet de marguerites">
+      <img class="p2" src="img/ambiance-soir.jpg" alt="Une bougie allumée le soir près d'une fenêtre et d'un vase de fleurs">
+    </div>
+    <h2 class="big r">dorée</h2>
+    <svg class="star" style="left:22vw;bottom:30vh;width:28px" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21 14 26 19 40 20 26 21 21 26 20 40 19 26 14 21 0 20 14 19 19 14 20 0Z" fill="currentColor"/></svg>
+    <p class="cap" id="ambCap"><b>Le soir venu</b>Une flamme, un parfum, et la maison devient un cocon.</p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.vitrine{position:relative;z-index:1;height:300vh}
+.vitrine .stick{position:sticky;top:0;height:100svh;padding:96px max(6vw,18px) 40px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.vitrine h2{font-size:clamp(44px,7vw,110px);font-weight:400;line-height:.9;opacity:.95}
+.vitrine h2 em{color:var(--gold)}
+.vitrine .cap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.vitrine .nm{font:400 clamp(30px,3.6vw,52px)/1 var(--serif);transition:opacity .35s,transform .35s}
+.vitrine .nm.swap{opacity:0;transform:translateY(14px)}
+.vitrine .nm small{display:block;font:300 16px/1.5 var(--sans);opacity:.7;margin-top:8px}
+.vitrine .pr{font:500 clamp(40px,5vw,72px)/1 var(--serif);color:var(--rose)}
+.vitrine .hint{font-size:14px;opacity:.55}
+@media(max-width:760px){.vitrine .stick{padding-bottom:96px}}
+</style>
+<section class="vitrine" id="vitrine" aria-label="La vitrine en 3D">
+  <div class="stick">
+    <div><h2>La <em>vitrine</em></h2><p class="hint">Faites défiler pour faire tourner la collection</p></div>
+    <div class="cap"><div class="nm" id="vName">Bougie Casse-Noisette<small>Pièce sculptée de Noël</small></div><div class="pr" id="vPrice">10€</div></div>
+  </div>
+</section>
+
+<style>
+.flamme{position:relative;z-index:1;height:230vh}
+.flamme .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:100px max(6vw,18px) 48px;pointer-events:none}
+.flamme h2{font-size:clamp(40px,5.4vw,80px);font-weight:400;max-width:12ch}
+.flamme h2 em{color:var(--gold)}
+.flamme p{max-width:34ch;opacity:.7;margin:0;align-self:flex-end;text-align:right}
+@media(max-width:760px){.flamme .stick{padding-bottom:110px}}
+</style>
+<section class="flamme" id="flamme" aria-label="La signature">
+  <div class="stick">
+    <h2>Mille étincelles, <em>une signature</em></h2>
+    <p>Faites défiler : la poussière d'or se rassemble pour former le logo de la maison.</p>
+  </div>
+</section>
+
+
+<style>
+.shop{position:relative;z-index:2;background:var(--cream);color:var(--ink)}
+.shop.alt{background:var(--cream2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px)}
+.head h2{font-size:clamp(44px,6vw,84px);font-weight:400}
+.head h2 em{color:var(--wine)}
+.head p{max-width:36ch;margin:0;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(18px,2.4vw,32px)}
+.card{perspective:900px}
+.card .in{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(59,42,34,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.card:hover .in{box-shadow:0 40px 80px -30px rgba(59,42,34,.6)}
+.card .ph{aspect-ratio:3/4;overflow:hidden;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.35),transparent 50%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover .glare{opacity:1}
+.price{position:absolute;top:16px;right:16px;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--rose);color:#fff;font:500 26px/1 var(--serif);box-shadow:0 8px 24px -8px rgba(0,0,0,.4);}
+.price span{display:grid;line-height:1}.price small{font:400 11px/1.2 var(--sans);margin-top:2px}
+.shop.noel .price{background:var(--wine)}
+.card .tx{padding:20px 22px 22px}
+.card h3{font-size:28px}
+.card .sc{font-size:15px;opacity:.75;margin:6px 0 16px}
+.card .btn{min-height:44px;padding:0 18px;font-size:14px;background:var(--ink);color:var(--cream)}
+.shop.noel .card .btn{background:var(--wine)}
+.also{margin-top:28px;font-size:15px;opacity:.75}
+</style>
+<section class="band shop noel" id="noel">
+  <div class="wrap">
+    <div class="head reveal"><h2>Collection <em>de Noël</em></h2><p>Une petite maison, un casse-noisette, des fondants gourmands : la magie de Noël en version bougie.</p></div>
+    <div class="grid" id="gNoel"></div>
+    <p class="also">Aussi disponible : le sapin décoratif, 5 €.</p>
+  </div>
+</section>
+
+<section class="band shop alt" id="collection">
+  <div class="wrap">
+    <div class="head reveal"><h2>Notre <em>collection</em></h2><p>Bougies parfumées et fondants, toute l'année.</p></div>
+    <div class="grid" id="gAll"></div>
+  </div>
+</section>
+
+<style>
+.order{position:relative;z-index:1;min-height:100svh;display:grid;align-items:center}
+.order .wrap{width:100%}
+.order h2{font-size:clamp(44px,6vw,84px);font-weight:400;max-width:11ch}
+.order h2 em{color:var(--rose)}
+.steps{list-style:none;padding:0;margin:40px 0;display:grid;gap:22px;max-width:520px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:500 26px var(--serif);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(210,173,110,.5)}
+.steps b{display:block;font:500 24px/1.2 var(--serif)}
+.steps span{opacity:.75;font-size:16px}
+.todo{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:rgba(210,173,110,.18);color:var(--gold);font-size:14px}
+@media(max-width:760px){.order{align-items:end;padding-bottom:120px}.order h2{margin-top:40vh}}
+</style>
+<section class="band order" id="commander">
+  <div class="wrap reveal">
+    <h2>Commander, <em>c'est tout simple</em></h2>
+    <ol class="steps">
+      <li><div><b>Choisissez votre bougie</b><span>Et sa senteur, parmi la collection.</span></div></li>
+      <li><div><b>Envoyez-nous un message</b><span>En privé sur Instagram ou Facebook, on vous répond vite.</span></div></li>
+      <li><div><b>Retrouvez-nous</b><span>À nos prochains points de vente, près de chez vous.</span><br><span class="todo">Dates et lieux des points de vente : à compléter</span></div></li>
+    </ol>
+    <a class="btn b1" href="https://ig.me/m/ma_jolie_.bougie" target="_blank" rel="noopener">Commander sur Instagram</a>
+  </div>
+</section>
+
+<style>
+footer{position:relative;z-index:2;background:#120b0a;padding:56px max(6vw,18px) 110px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:end}
+footer .logo{font-size:34px;display:block;margin-bottom:8px}
+footer p{margin:0;opacity:.65}
+footer a{opacity:.85}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;justify-content:center;background:var(--rose);color:#fff;box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}}
+</style>
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top">Ma <i style="color:var(--gold)">Jolie</i> Bougie</a><p>Mini-entreprise ISJ LL · Bougies locales, fabriquées avec passion.</p></div>
+    <div style="display:grid;gap:8px;text-align:right">
+      <a href="https://www.instagram.com/ma_jolie_.bougie/" target="_blank" rel="noopener">Instagram @ma_jolie_.bougie</a>
+      <a href="#mentions">Mentions légales</a>
+      <p>Site réalisé par <a href="https://rapidbot.fr" target="_blank" rel="noopener">Atelier Yacine</a></p>
+    </div>
+  </div>
+</footer>
+<a class="btn mbar" href="https://ig.me/m/ma_jolie_.bougie" target="_blank" rel="noopener">Commander sur Instagram</a>
+
+<script>
+{
+  const noel=[
+    {n:"Bougie Casse-Noisette",p:"10€",s:"Pièce sculptée de Noël",i:"cassenoisette"},
+    {n:"Bougie maison",p:"7€",s:"Une petite maison toute douce",i:"maison"},
+    {n:"Bougie fleurs de Noël",p:"10€",s:"Senteur : fleurs de Noël",i:"fleursnoel"},
+    {n:"Fondants de Noël",p:"5€",sub:"les 3",s:"Senteur : biscuits sablés",i:"fondants"}];
+  const all=[
+    {n:"Bougie en pot",p:"10€",s:"Popcorn, vanille, fleurs de coton ou rose éternelle",i:"pot"},
+    {n:"Bougie sculptée",p:"8€",s:"« More amor por favor » · senteur vanille",i:"amor"},
+    {n:"Fondant pivoine",p:"6€",s:"Senteur : adoucissant",i:"pivoine"}];
+  const card=x=>`<article class="card reveal"><div class="in"><div class="ph"><img src="img/${x.i}.jpg" alt="${x.n}, Ma Jolie Bougie" loading="lazy"><div class="glare"></div></div><div class="price">${x.sub?`<span>${x.p}<small>${x.sub}</small></span>`:x.p}</div><div class="tx"><h3>${x.n}</h3><p class="sc">${x.s}</p><a class="btn" href="https://ig.me/m/ma_jolie_.bougie" target="_blank" rel="noopener">Commander</a></div></div></article>`;
+  document.getElementById('gNoel').innerHTML=noel.map(card).join('');
+  document.getElementById('gAll').innerHTML=all.map(card).join('');
+  const sc=["Vanille","Popcorn","Fleurs de coton","Rose éternelle","Biscuits sablés","Fleurs de Noël","Pumpkin spice","Adoucissant"];
+  document.getElementById('mq').innerHTML=[...sc,...sc].map(s=>`<span>${s}</span>`).join('');
+  // titre : lettres qui tombent
+  const t=document.getElementById('title');let k=0;
+  t.querySelectorAll('*').length;
+  const split=el=>{[...el.childNodes].forEach(nd=>{if(nd.nodeType===3){const f=document.createDocumentFragment();nd.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const wd=document.createElement('span');wd.style.whiteSpace='nowrap';wd.setAttribute('aria-hidden','true');for(const ch of w){const s=document.createElement('span');s.className='l';s.textContent=ch;s.style.animationDelay=(0.9+k++*0.06)+'s';wd.append(s)}f.append(wd)});nd.replaceWith(f)}else split(nd)})};
+  split(t);
+  // apparitions
+  const rv=[...document.querySelectorAll('.reveal')];const show=el=>el.classList.add('in');
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'}):null;
+  if(!io)rv.forEach(show);
+  addEventListener('scroll',()=>{const vh=innerHeight;for(const el of rv)if(!el.classList.contains('in')&&el.getBoundingClientRect().top<vh)show(el)},{passive:true});
+  rv.forEach((el,i)=>{el.style.transitionDelay=(i%4)*0.08+'s';io&&io.observe(el)});
+  // cartes en 3D au survol
+  document.querySelectorAll('.card').forEach(c=>{const inn=c.querySelector('.in');
+    if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+    c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;inn.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*12}deg)`;inn.style.setProperty('--gx',x*100+'%');inn.style.setProperty('--gy',y*100+'%')});
+    c.addEventListener('pointerleave',()=>inn.style.transform='')});
+  // nav
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+}
+</script>
+
+<script>
+{ // section ambiance : le cadre en arche s'ouvre en plein écran, les mots s'écartent
+  const sec=document.getElementById('ambiance'),st=sec.querySelector('.stick'),cap=document.getElementById('ambCap');
+  const cl=(v,a=0,b=1)=>Math.min(Math.max(v,a),b),ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const run=()=>{const r=sec.getBoundingClientRect(),vh=innerHeight,p=cl(-r.top/(sec.offsetHeight-vh));if(r.bottom<0||r.top>vh)return;
+    const m=innerWidth<760,o=ez(cl(p/.5));
+    st.style.setProperty('--w',(m?72:34)+o*(100-(m?72:34))+'vw');
+    st.style.setProperty('--h',(m?58:64)+o*(100-(m?58:64))+'vh');
+    st.style.setProperty('--r',(1-o)*(m?40:20)+'vw');
+    st.style.setProperty('--z',1.15-o*.15+p*.08);
+    st.style.setProperty('--x',ez(cl((p-.55)/.25)));
+    st.style.setProperty('--tl',-o*30+'vw');st.style.setProperty('--tr',o*30+'vw');
+    st.style.setProperty('--co',cl((p-.5)/.15));
+    cap.innerHTML=p<.68?'<b>L\'heure douce</b>Une flamme, un parfum, et la maison devient un cocon.':'<b>Le soir venu</b>Une lumière chaude pour ralentir et se faire plaisir.'};
+  addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const canvas=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=innerWidth<760;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('nogl')}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x1b1210,.075);
+const pm=new THREE.PMREMGenerator(renderer);const envTex=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environment=envTex;
+const cam=new THREE.PerspectiveCamera(32,1,.05,80);scene.add(cam);
+const cl=(v,a=0,b=1)=>Math.min(Math.max(v,a),b),L=THREE.MathUtils.lerp;
+const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+const radial=(stops,s=128)=>tex(s,s,(g)=>{const h=s/2,r=g.createRadialGradient(h,h,0,h,h,h);stops.forEach(([o,c])=>r.addColorStop(o,c));g.fillStyle=r;g.fillRect(0,0,s,s)});
+
+// ---------- lumière : une flamme, et un peu de lune par la fenêtre
+const hemi=new THREE.HemisphereLight(0x8a98c8,0x1a0f0a,.06);scene.add(hemi);
+const moon=new THREE.DirectionalLight(0xa4b0d4,.25);moon.position.set(-4,5,-3);scene.add(moon);
+const fill=new THREE.DirectionalLight(0xffd2a8,.0);fill.position.set(3,3,4);scene.add(fill);
+
+// ---------- la table et le mur
+const woodTex=tex(1024,1024,(g,w)=>{g.fillStyle='#4a2e1f';g.fillRect(0,0,w,w);for(let p=0;p<6;p++){const x=p*w/6;g.fillStyle=`hsl(${22+Math.random()*6},${38+Math.random()*8}%,${17+Math.random()*6}%)`;g.fillRect(x,0,w/6,w);for(let i=0;i<70;i++){g.strokeStyle=`rgba(${20+Math.random()*30},${10+Math.random()*15},5,${.15+Math.random()*.25})`;g.lineWidth=.6+Math.random()*2;g.beginPath();const y=Math.random()*w;g.moveTo(x,y);g.bezierCurveTo(x+w/18,y+Math.random()*30-15,x+w/9,y+Math.random()*30-15,x+w/6,y+Math.random()*20-10);g.stroke()}g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x,0,2,w)}});
+woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;woodTex.repeat.set(3,3);woodTex.rotation=Math.PI/2;
+const table=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({map:woodTex,roughness:.42,envMapIntensity:.15}));
+table.rotation.x=-Math.PI/2;scene.add(table);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.MeshStandardMaterial({color:0x8a7563,roughness:.95,envMapIntensity:.05}));wall.position.set(0,6,-5);scene.add(wall);
+
+const stage=new THREE.Group();scene.add(stage);
+// petite coupelle en pierre (comme sur ses photos)
+// socle : plateau rond en travertin, bord arrondi, pores et veines de la pierre
+const stoneCanvas=document.createElement('canvas');stoneCanvas.width=stoneCanvas.height=1024;
+{const g=stoneCanvas.getContext('2d'),W=1024;g.fillStyle='#d3cec6';g.fillRect(0,0,W,W);
+ for(let i=0;i<2600;i++){const x=Math.random()*W,y=Math.random()*W,r=8+Math.random()*60,l=Math.random()<.5;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,l?'rgba(240,232,220,.12)':'rgba(170,150,125,.10)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+ for(let i=0;i<7;i++){let x=Math.random()*W,y=Math.random()*W;const a=Math.random()*6.28;g.strokeStyle=`rgba(160,148,132,${.18+Math.random()*.15})`;g.lineWidth=.6+Math.random()*1.4;g.beginPath();g.moveTo(x,y);for(let k=0;k<40;k++){x+=Math.cos(a+(Math.random()-.5)*.9)*26;y+=Math.sin(a+(Math.random()-.5)*.9)*26;g.lineTo(x,y)}g.stroke()}
+ for(let i=0;i<420;i++){const x=Math.random()*W,y=Math.random()*W,w=1+Math.random()*(Math.random()<.1?14:5),h=.8+Math.random()*2.2;g.fillStyle=`rgba(${95+Math.random()*30},${82+Math.random()*25},${65+Math.random()*20},${.35+Math.random()*.4})`;g.beginPath();g.ellipse(x,y,w,h,(Math.random()-.5)*.25,0,7);g.fill()}
+ for(let i=0;i<14000;i++){g.fillStyle=Math.random()<.5?'rgba(80,72,62,.04)':'rgba(255,252,246,.05)';g.fillRect(Math.random()*W,Math.random()*W,1,1)}}
+const stoneMap=new THREE.CanvasTexture(stoneCanvas);stoneMap.colorSpace=THREE.SRGBColorSpace;stoneMap.anisotropy=8;
+const stoneBump=new THREE.CanvasTexture(stoneCanvas);
+const DR=.86,dishPts=[new THREE.Vector2(0,.0),new THREE.Vector2(DR-.06,0),new THREE.Vector2(DR-.02,.006),new THREE.Vector2(DR,.022)];
+for(let i=0;i<=10;i++){const a=i/10*Math.PI;dishPts.push(new THREE.Vector2(DR-.035+Math.sin(a)*.035,.022+(1-Math.cos(a))*.035))}
+dishPts.push(new THREE.Vector2(DR-.085,.058),new THREE.Vector2(DR-.11,.045),new THREE.Vector2(DR-.13,.042),new THREE.Vector2(0,.042));
+const dishGeo=new THREE.LatheGeometry(dishPts,small?96:160);
+{const p=dishGeo.attributes.position,uv=dishGeo.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/(DR*2.2)+.5,p.getZ(i)/(DR*2.2)+.5+p.getY(i)*1.5)}
+const dish=new THREE.Mesh(dishGeo,new THREE.MeshPhysicalMaterial({map:stoneMap,color:0xcac6bf,bumpMap:stoneBump,bumpScale:.6,roughness:.72,clearcoat:.12,clearcoatRoughness:.55,envMapIntensity:.25}));stage.add(dish);
+const contact=new THREE.Mesh(new THREE.CircleGeometry(1.3,48),new THREE.MeshBasicMaterial({map:radial([[0,'rgba(0,0,0,.7)'],[.55,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false}));
+contact.rotation.x=-Math.PI/2;contact.position.y=.003;stage.add(contact);
+
+// ---------- la bougie : pilier coulé main, cuvette de cire fondue, coulures
+const H=1.55,R=.5,B=.045;
+const pts=[new THREE.Vector2(0,0),new THREE.Vector2(R-.02,0),new THREE.Vector2(R-.004,.008),new THREE.Vector2(R,.03)];
+for(let i=1;i<=30;i++){const t=i/30;pts.push(new THREE.Vector2(R,.03+t*(H-.05)))}
+pts.push(new THREE.Vector2(R-.004,H),new THREE.Vector2(R-.02,H+.012),new THREE.Vector2(R-.045,H+.004),new THREE.Vector2(R-.06,H-.04),new THREE.Vector2(R-.075,H-.085),new THREE.Vector2(R-.1,H-.105),new THREE.Vector2(0,H-.11));
+const bodyGeo=new THREE.LatheGeometry(pts,small?120:180);
+{const pa=bodyGeo.attributes.position,v=new THREE.Vector3();for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i);const r=Math.hypot(v.x,v.z);if(r<.05)continue;const a=Math.atan2(v.z,v.x);
+  let k=1+.006*Math.sin(a*3+v.y*4)+.004*Math.sin(a*7-v.y*9)+.002*Math.sin(a*17+v.y*23);
+  if(v.y>H-.03&&r>R-.07)v.y+=.022*Math.sin(a*2.3+.5)+.012*Math.sin(a*5.1)-.01;
+  pa.setXYZ(i,v.x*k,v.y,v.z*k)}bodyGeo.computeVertexNormals()}
+const flameAt=new THREE.Vector3(0,H+.06,0);
+const glowU={value:0},flickU={value:0};
+const wax=new THREE.MeshPhysicalMaterial({color:0xf6ead6,roughness:.5,sheen:.4,sheenColor:new THREE.Color(0xfff0dd),sheenRoughness:.6,envMapIntensity:.25});
+wax.onBeforeCompile=s=>{s.uniforms.uGlow=glowU;s.uniforms.uF={value:flameAt};
+  s.vertexShader='varying vec3 vLp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLp=position;');
+  s.fragmentShader='uniform float uGlow;uniform vec3 uF;varying vec3 vLp;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+  float d=distance(vLp,uF);float rr=length(vLp.xz);
+  float sss=exp(-max(d-.12,0.)*3.6);
+  float rim=smoothstep(${(R-.09).toFixed(3)},${R.toFixed(3)},rr)*smoothstep(${(H-.35).toFixed(3)},${H.toFixed(3)},vLp.y);
+  vec3 warm=mix(vec3(1.,.36,.08),vec3(1.,.72,.38),sss);
+  totalEmissiveRadiance+=warm*uGlow*(sss*1.25+rim*.5);`)};
+const candle=new THREE.Group();stage.add(candle);candle.position.y=B;
+candle.add(new THREE.Mesh(bodyGeo,wax));
+// coulures
+[[.9,.34],[2.6,.22],[4.4,.42]].forEach(([a,len])=>{const g=new THREE.CapsuleGeometry(.048,len,6,14);g.translate(0,-len/2,0);const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);const t=-y/len;p.setX(i,p.getX(i)*(1.25-t*.45));p.setZ(i,p.getZ(i)*.32)}
+  g.rotateY(-a+Math.PI/2);g.translate(Math.cos(a)*(R-.004),H+.005,Math.sin(a)*(R-.004));g.computeVertexNormals();candle.add(new THREE.Mesh(g,wax));
+  const bl=new THREE.SphereGeometry(.03,16,12);bl.scale(1,1.3,.45);bl.rotateY(-a+Math.PI/2);bl.translate(Math.cos(a)*(R-.002),H-len+.005,Math.sin(a)*(R-.002));candle.add(new THREE.Mesh(bl,wax))});
+// cire liquide
+const pool=new THREE.Mesh(new THREE.CircleGeometry(R-.095,64),new THREE.MeshPhysicalMaterial({color:0xf6dcb4,roughness:.06,clearcoat:1,clearcoatRoughness:.02,emissive:0xffa24a,emissiveIntensity:0,envMapIntensity:1.2}));
+pool.rotation.x=-Math.PI/2;pool.position.y=H-.098;candle.add(pool);
+// mèche
+const wickCurve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,H-.1,0),new THREE.Vector3(0,H+.0,0),new THREE.Vector3(.012,H+.07,.004));
+const wick=new THREE.Mesh(new THREE.TubeGeometry(wickCurve,12,.008,8),new THREE.MeshStandardMaterial({color:0x140c08,roughness:1}));candle.add(wick);
+const ember=new THREE.Mesh(new THREE.SphereGeometry(.011,10,8),new THREE.MeshBasicMaterial({color:0xff7a2a}));ember.position.set(.012,H+.07,.004);candle.add(ember);
+
+// ---------- la flamme : goutte, base bleue, cœur blanc, bord orangé
+const fp=[];for(let i=0;i<=40;i++){const t=i/40;fp.push(new THREE.Vector2(Math.max(.0001,.5*Math.pow(Math.sin(Math.PI*Math.pow(t,.62)),1.1)*(1-t*.35)),t))}
+const flameGeo=new THREE.LatheGeometry(fp,48);
+const flameMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:{value:0},on:{value:0},sw:{value:new THREE.Vector2()}},
+  vertexShader:`uniform float t;uniform vec2 sw;varying float vH;varying vec3 vN;varying vec3 vV;
+  void main(){vec3 p=position;vH=p.y;float h=p.y*p.y;p.x+=sw.x*h+sin(t*21.+p.y*6.)*.012*h;p.z+=sw.y*h;
+  vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform float on;varying float vH;varying vec3 vN;varying vec3 vV;
+  void main(){float f=clamp(abs(dot(normalize(vN),normalize(vV))),0.,1.);
+  vec3 outer=vec3(1.,.38,.06),mid=vec3(1.,.68,.28),core=vec3(1.,.96,.86);
+  vec3 c=mix(outer,mid,smoothstep(.1,.55,f));
+  c=mix(c,core,smoothstep(.45,.9,f)*smoothstep(.95,.3,vH)*smoothstep(.04,.2,vH));
+  float blue=1.-smoothstep(.0,.2,vH);c=mix(c,vec3(.22,.3,.95)*.8,blue*.85);
+  float a=smoothstep(0.,.55,f)*(1.-smoothstep(.55,1.,vH))*mix(1.,.45,blue);
+  gl_FragColor=vec4(c*1.7,a*on);}`});
+const flame=new THREE.Mesh(flameGeo,flameMat);flame.position.copy(flameAt);flame.position.y-=.035;candle.add(flame);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:radial([[0,'rgba(255,200,130,.9)'],[.12,'rgba(255,170,90,.35)'],[.45,'rgba(255,130,50,.08)'],[1,'rgba(255,110,40,0)']],256),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+halo.position.copy(flameAt).add(new THREE.Vector3(0,.12,0));candle.add(halo);
+const core=new THREE.Sprite(new THREE.SpriteMaterial({map:radial([[0,'rgba(255,245,220,1)'],[.3,'rgba(255,200,120,.4)'],[1,'rgba(255,160,80,0)']]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+core.position.copy(flameAt).add(new THREE.Vector3(0,.1,0));candle.add(core);
+const light=new THREE.PointLight(0xffa860,0,0,2);light.position.copy(flameAt).add(new THREE.Vector3(0,.18,0));candle.add(light);
+// étincelle de l'allumage
+const spark=new THREE.Sprite(new THREE.SpriteMaterial({map:radial([[0,'rgba(255,255,240,1)'],[.2,'rgba(255,210,140,.6)'],[1,'rgba(255,170,90,0)']]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+spark.position.copy(flameAt);candle.add(spark);
+// filet de fumée
+const smokeTex=radial([[0,'rgba(220,210,200,.5)'],[1,'rgba(220,210,200,0)']]);
+const smoke=[];for(let i=0;i<14;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,transparent:true,depthWrite:false,opacity:0}));s.userData.o=i/14;candle.add(s);smoke.push(s)}
+// poussière dans la lumière
+const N=small?90:160,dp=new Float32Array(N*3),ds=[];
+for(let i=0;i<N;i++){dp[i*3]=(Math.random()-.5)*4;dp[i*3+1]=Math.random()*3;dp[i*3+2]=(Math.random()-.5)*4;ds.push([Math.random()*6.28,.02+Math.random()*.05])}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const motes=new THREE.Points(dg,new THREE.PointsMaterial({map:radial([[0,'rgba(255,225,180,1)'],[1,'rgba(255,200,150,0)']],32),size:.025,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));stage.add(motes);
+
+// ---------- vitrine : carrousel des photos
+const items=[["Bougie Casse-Noisette","10€","Pièce sculptée de Noël","cassenoisette"],["Bougie maison","7€","Une petite maison toute douce","maison"],["Bougie fleurs de Noël","10€","Senteur : fleurs de Noël","fleursnoel"],["Fondants de Noël","5€ les 3","Senteur : biscuits sablés","fondants"],["Bougie en pot","10€","Popcorn, vanille, fleurs de coton ou rose éternelle","pot"],["Bougie sculptée","8€","« More amor por favor » · vanille","amor"],["Fondant pivoine","6€","Senteur : adoucissant","pivoine"]];
+const ring=new THREE.Group();ring.position.set(0,1,-20);scene.add(ring);
+const CW=1.5,CH=2,RR=small?2.4:3.4;
+const rr=(()=>{const s=new THREE.Shape(),w=CW,h=CH,r=.14,x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const g=new THREE.ShapeGeometry(s,8);const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+w/2)/w,(p.getY(i)+h/2)/h);return g})();
+const loader=new THREE.TextureLoader(),cards=[];
+items.forEach((it,i)=>{const t=loader.load('img/'+it[3]+'.jpg',tx=>{const a=tx.image.width/tx.image.height,ta=CW/CH;if(a>ta){tx.repeat.x=ta/a;tx.offset.x=(1-tx.repeat.x)/2}else{tx.repeat.y=a/ta;tx.offset.y=(1-tx.repeat.y)/2}tx.needsUpdate=true});t.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.Mesh(rr,new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,toneMapped:false,transparent:true,depthWrite:false,fog:false}));
+  const a=i/items.length*Math.PI*2;m.position.set(Math.sin(a)*RR,0,Math.cos(a)*RR);m.rotation.y=a;
+  const edge=new THREE.Mesh(rr,new THREE.MeshBasicMaterial({color:0xd2ad6e,side:THREE.BackSide,transparent:true,opacity:.6,fog:false}));edge.scale.set(1.025,1.02,1);edge.position.z=-.005;m.add(edge);
+  ring.add(m);cards.push(m)});
+
+// ---------- signature : la poussière d'or forme le logo
+const PN=small?2600:5200;
+const logoPts=()=>{const c=document.createElement('canvas'),w=420,h=560;c.width=w;c.height=h;const g=c.getContext('2d');g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=4;
+  const arch=(i)=>{g.beginPath();g.moveTo(60+i,520-i);g.lineTo(60+i,200);g.bezierCurveTo(60+i,90+i,140,40+i,210,40+i);g.bezierCurveTo(280,40+i,360-i,90+i,360-i,200);g.lineTo(360-i,520-i);g.closePath();g.stroke()};arch(0);g.lineWidth=2;arch(14);
+  g.beginPath();g.moveTo(210,8);g.bezierCurveTo(226,30,224,44,210,52);g.bezierCurveTo(196,44,194,30,210,8);g.fill();
+  g.textAlign='center';g.font='600 96px "Cormorant Garamond", Georgia, serif';g.fillText('Ma',210,232);g.fillText('Jolie',210,322);g.fillText('Bougie',210,412);
+  g.font='italic 400 30px "Cormorant Garamond", Georgia, serif';g.fillText('fait main',210,470);
+  const d=g.getImageData(0,0,w,h).data,out=[];for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)if(d[(y*w+x)*4+3]>120)out.push([x/w-.5,(.5-y/h)*(h/w)]);return out};
+const pg=new THREE.BufferGeometry();const aS=new Float32Array(PN*3),aT=new Float32Array(PN*3),aR=new Float32Array(PN);
+for(let i=0;i<PN;i++){const r=4+Math.random()*6,th=Math.random()*6.28,ph=Math.acos(2*Math.random()-1);aS[i*3]=r*Math.sin(ph)*Math.cos(th);aS[i*3+1]=r*Math.cos(ph);aS[i*3+2]=r*Math.sin(ph)*Math.sin(th)-2;aR[i]=Math.random()}
+pg.setAttribute('position',new THREE.BufferAttribute(aS.slice(),3));pg.setAttribute('aS',new THREE.BufferAttribute(aS,3));pg.setAttribute('aT',new THREE.BufferAttribute(aT,3));pg.setAttribute('aR',new THREE.BufferAttribute(aR,1));
+const fillLogo=()=>{const L=logoPts();if(!L.length)return;const sc=small?1.55:2.6;for(let i=0;i<PN;i++){const q=L[(Math.random()*L.length)|0];aT[i*3]=q[0]*sc+(Math.random()-.5)*.01;aT[i*3+1]=q[1]*sc+.05;aT[i*3+2]=(Math.random()-.5)*.06}pg.attributes.aT.needsUpdate=true};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fillLogo);fillLogo();
+const partMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uP:{value:0},uT:{value:0},uV:{value:0},uPx:{value:renderer.getPixelRatio()},dot:{value:radial([[0,'rgba(255,240,210,1)'],[.35,'rgba(255,200,120,.6)'],[1,'rgba(255,170,90,0)']],64)}},
+  vertexShader:`attribute vec3 aS;attribute vec3 aT;attribute float aR;uniform float uP;uniform float uT;uniform float uPx;varying float vA;
+  void main(){float g=clamp((uP*2.3-aR*.65),0.,1.);g=g*g*(3.-2.*g);float out_=clamp((uP-.86)/.14,0.,1.);
+  vec3 drift=vec3(sin(uT*.4+aR*40.),cos(uT*.3+aR*30.),sin(uT*.5+aR*20.))*.25;
+  vec3 p=mix(aS+drift,aT,g);p+=normalize(aT+vec3(0.,0.,.3))*out_*out_*(2.+aR*4.);
+  vA=.35+g*.65;vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(1.5+aR*1.8)*uPx*(6./-mv.z);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform sampler2D dot;uniform float uV;varying float vA;void main(){vec4 c=texture2D(dot,gl_PointCoord);gl_FragColor=vec4(c.rgb*vec3(1.,.88,.66)*1.3,c.a*vA*uV);}`});
+const parts=new THREE.Points(pg,partMat);parts.position.set(small?0:1.4,small?-.25:-.1,-6);parts.frustumCulled=false;cam.add(parts);
+
+// ---------- défilement et caméra (la bougie ne bouge pas : c'est la caméra qui filme)
+const $=id=>document.getElementById(id);
+const hero=document.querySelector('.hero'),story=$('story'),vit=$('vitrine'),fl=$('flamme'),order=$('commander'),lines=[...document.querySelectorAll('.story .line')],count=$('count'),vName=$('vName'),vPrice=$('vPrice');
+const tgt={az:0,el:.16,dist:6.2,lx:-1.5,ly:.75,ring:0,rrot:0,part:0,pp:0},cur={};
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let active=-1,front=-1;const mob=()=>innerWidth<760;
+function scrollState(){
+  const vh=innerHeight,y=scrollY,m=mob();
+  const p=cl((y-story.offsetTop)/(story.offsetHeight-vh));
+  const vr=vit.getBoundingClientRect(),vp=cl(-vr.top/(vit.offsetHeight-vh));
+  const fr=fl.getBoundingClientRect(),fpp=cl(-fr.top/(fl.offsetHeight-vh));
+  const or=order.getBoundingClientRect();
+  tgt.ring=0;tgt.part=0;
+  if(or.top<vh*.6){Object.assign(tgt,{az:-.9+(1-cl(or.top/vh+.4))*.5,el:.22,dist:m?9.5:6.6,lx:m?0:-1.6,ly:m?-.35:.75})}
+  else if(fr.top<vh*.5&&fr.bottom>vh*.4){tgt.part=1;tgt.pp=fpp;Object.assign(tgt,{az:.7,el:.5,dist:15,lx:0,ly:.6})}
+  else if(vr.top<vh*.55&&vr.bottom>vh*.3){
+    const fc=vp*(items.length-1),fb=Math.floor(fc),sn=fb+THREE.MathUtils.smoothstep(fc-fb,.35,.75);
+    tgt.ring=1;tgt.rrot=-sn*Math.PI*2/items.length;
+    const f=Math.min(items.length-1,Math.round(sn));
+    if(f!==front){front=f;vName.classList.add('swap');setTimeout(()=>{vName.textContent=items[f][0];const s=document.createElement('small');s.textContent=items[f][2];vName.append(s);vPrice.textContent=items[f][1];vName.classList.remove('swap')},250)}}
+  else if(y>story.offsetTop-vh*.5){
+    Object.assign(tgt,{az:p*1.5,el:L(.16,.62,p),dist:L(6.2,2.5,p)+(m?3.2*(1-p)+1.6:0),lx:m?0:L(-1.5,-.55,p),ly:m?L(-.3,1.05,p):L(.75,1.35,p)});
+    const i=Math.min(2,Math.floor(p*3));if(i!==active){active=i;lines.forEach((l,j)=>l.classList.toggle('on',j===i));count.textContent='0'+(i+1)+' / 03'}}
+  else{Object.assign(tgt,{az:y/vh*.35,el:.16,dist:m?9.8:6.2,lx:m?0:-1.5,ly:m?-.4:.75});if(active!==-1){active=-1;lines.forEach(l=>l.classList.remove('on'))}}
+}
+addEventListener('scroll',scrollState,{passive:true});scrollState();Object.assign(cur,tgt);
+let visible=true;const checkVis=()=>{visible=[hero,story,vit,fl,order].some(el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})};addEventListener('scroll',checkVis,{passive:true});
+let lw=0,lh=0;const size=()=>{const w=innerWidth,h=canvas.clientHeight||innerHeight;if(w===lw&&Math.abs(h-lh)<140)return;lw=w;lh=h;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+
+const clock=new THREE.Clock();let lit=reduce?1:0,wind=new THREE.Vector2(),windT=new THREE.Vector2();
+const noise=t=>Math.sin(t*1.7)*.5+Math.sin(t*3.1+1.3)*.3+Math.sin(t*7.9+.4)*.15+Math.sin(t*17.3)*.05;
+const look=new THREE.Vector3(),cp=new THREE.Vector3(),rp=new THREE.Vector3(),rl=new THREE.Vector3(),wp=new THREE.Vector3();
+function frame(){
+  requestAnimationFrame(frame);
+  const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;
+  if(!reduce){if(T>1.1)lit=Math.min(1,lit+dt*(lit<.3?.9:.6))}
+  const ign=reduce?0:cl(1-Math.abs(T-1.25)/.25);
+  if(!visible)return;
+  const k=1-Math.pow(.002,dt);for(const n in tgt)cur[n]+=(tgt[n]-cur[n])*k;
+  // flamme vivante : légère dérive d'air, sursauts rares
+  if(Math.random()<dt*.6)windT.set((Math.random()-.5)*.12,(Math.random()-.5)*.08);
+  windT.multiplyScalar(Math.pow(.3,dt));wind.lerp(windT,1-Math.pow(.02,dt));
+  const n=noise(T*1.3),fk=lit*(1+n*.06+(Math.random()-.5)*.03);
+  flameMat.uniforms.t.value=T;flameMat.uniforms.on.value=cl(lit*1.4);flameMat.uniforms.sw.value.set(wind.x+n*.015+(mx*.03),wind.y);
+  const fh=lit<1?lit*lit:1;flame.scale.set(.085*Math.sqrt(lit),.34*fh*(1+n*.07),.085*Math.sqrt(lit));
+  halo.material.opacity=.55*fk;halo.scale.setScalar(2.6+n*.12);core.material.opacity=.7*fk;core.scale.setScalar(.42+n*.03);
+  light.intensity=7*fk;glowU.value=fk;pool.material.emissiveIntensity=.55*fk;
+  ember.material.color.setRGB(1,.35+.3*lit,.12);
+  spark.material.opacity=ign;spark.scale.setScalar(.6*ign+.05);
+  hemi.intensity=.06+lit*.05;moon.intensity=.25-lit*.08;
+  motes.material.opacity=.5*lit;
+  for(let i=0;i<N;i++){const s=ds[i];dp[i*3]+=Math.sin(T*.2+s[0])*s[1]*dt;dp[i*3+1]+=s[1]*dt*.6;dp[i*3+2]+=Math.cos(T*.17+s[0])*s[1]*dt;if(dp[i*3+1]>3)dp[i*3+1]=0}
+  dg.attributes.position.needsUpdate=true;
+  // fumée : un fil fin, seulement au tout début (juste après l'allumette) et doucement ensuite
+  smoke.forEach((s,i)=>{const u=(s.userData.o+T*.18)%1;s.position.set(flameAt.x+Math.sin(u*9+T)*.05*u+wind.x*u*2,flameAt.y+.45+u*1.4,flameAt.z+Math.cos(u*7)*.04*u);s.scale.setScalar(.08+u*.5);s.material.opacity=(1-u)*u*(.08+.4*cl(1-(T-1.6)/3))*lit});
+  // caméra autour de la bougie
+  const az=cur.az+mx*.12,el=cur.el+my*.06,d=cur.dist;
+  look.set(0,cur.ly,0);
+  cp.set(Math.sin(az)*Math.cos(el)*d,cur.ly+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);
+  const right=new THREE.Vector3(Math.cos(az),0,-Math.sin(az));cp.addScaledVector(right,cur.lx);look.addScaledVector(right,cur.lx);
+  const intro=reduce?0:Math.pow(1-cl(T/3.2),3);cp.multiplyScalar(1+intro*.35);cp.y+=intro*.4;
+  // vitrine : la caméra glisse vers le carrousel
+  rp.set(0,1.6,ring.position.z+(small?11:10));rl.set(0,1,ring.position.z);
+  cp.lerp(rp,cur.ring);look.lerp(rl,cur.ring);
+  cam.position.copy(cp);cam.lookAt(look);
+  stage.visible=cur.ring<.98&&cur.part<.6;
+  ring.visible=cur.ring>.02;ring.rotation.y=cur.rrot+(1-cur.ring)*1.2;ring.rotation.x=.06+my*.06;
+  cards.forEach((c,i)=>{c.position.y=Math.sin(T*.9+i)*.06;c.getWorldPosition(wp);const f=cl((wp.z-ring.position.z+RR*.3)/(RR*1.3));const vis=THREE.MathUtils.smoothstep(f,.12,.55);c.renderOrder=Math.round(f*100);c.children[0].renderOrder=c.renderOrder-1;c.material.opacity=vis*cur.ring;c.children[0].material.opacity=.6*vis*cur.ring;c.visible=vis>.01;const s=1+f*.12;c.scale.set(s,s,1)});
+  partMat.uniforms.uP.value=cur.pp;partMat.uniforms.uT.value=T;partMat.uniforms.uV.value=cur.part;parts.visible=cur.part>.01;
+  renderer.render(scene,cam);
+}
+frame();
+}
+</script>
+
+</body>
+</html>
